@@ -3,7 +3,7 @@
 <meta name="robots" content="noindex,nofollow,noarchive"><meta name="referrer" content="no-referrer">
 <meta http-equiv="refresh" content="60"><link rel="icon" href="data:,">
 <title>Strategy Lab</title>
-<script>document.documentElement.className+=(location.hash||"").replace(/^#/,"").toLowerCase()==="cb"||(location.hash||"").replace(/^#/,"").toLowerCase()==="coinbase"?" tab-cb":" tab-rh";</script>
+<script>(function(){var h=(location.hash||"").replace(/^#/,"").toLowerCase();document.documentElement.className+=h==="kalshi"?" tab-kalshi":(h==="cb"||h==="coinbase")?" tab-cb":" tab-rh";})();</script>
 <style>
 :root{--bg:#0d1117;--card:#161b22;--bd:#30363d;--mu:#8b949e;--fg:#e6edf3;--up:#3fb950;--dn:#f85149;--cb:#3b82f6;--rh:#22c55e;--warn:#d29922}
 *{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.5 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif}
@@ -68,12 +68,51 @@ html.tab-rh #pane-rh,html.tab-cb #pane-cb{display:block}
 @media(max-width:560px){.mt{font-size:36px}.bk{text-align:left}.mstats{grid-template-columns:repeat(2,1fr)}.lv-grid{grid-template-columns:repeat(2,1fr)}.wins{grid-template-columns:1fr}.pct{font-size:36px}}
 @media(prefers-reduced-motion:reduce){.moon *{animation:none!important}}
 
+
+.tab.ka.active,.tab.ka:focus{color:#00d991;border-bottom-color:#00d991;text-shadow:0 0 12px #00d99166}
+html.tab-kalshi #pane-kalshi{display:block}
+.k-wrap,.k-wrap *{box-sizing:border-box}.k-wrap{--kg:#00d991;--kd:#ff4d6a;background:radial-gradient(120% 80% at 50% -10%,#06382b 0,#07110e 55%,#050a09 100%);border:1px solid #0b5f48;border-radius:18px;padding:18px;margin-bottom:16px;box-shadow:0 0 40px #00d99118 inset,0 0 30px #00d99112}
+.k-top{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px}
+.k-title{font-size:26px;font-weight:900;letter-spacing:.12em;margin:0;color:#e9fff7;display:block}.k-title em{font-style:normal;color:var(--kg);text-shadow:0 0 14px #00d991aa}
+.k-fire{font-size:14px;letter-spacing:0;background:#3a1d05;color:#ffb347;border:1px solid #ff9f1a;border-radius:999px;padding:2px 10px;margin-left:8px;animation:kpulse 1.4s infinite}
+.k-badge{font-size:12px;color:#7fb8a6;border:1px solid #0b5f48;border-radius:999px;padding:3px 10px}
+.k-hero{text-align:center;margin:16px 0;padding:22px 10px;border-radius:16px;background:linear-gradient(135deg,#041a14,#0a2a21);border:1px solid #0e7a5c;position:relative;overflow:hidden}
+.k-hero:before{content:"";position:absolute;inset:-50%;background:conic-gradient(from 0deg,transparent,#00d99122,transparent 30%);animation:kspin 6s linear infinite}
+.k-hero>*{position:relative}
+.k-lab{font-size:13px;letter-spacing:.3em;color:#7fb8a6;font-weight:700}.k-live{color:var(--kg);margin-left:8px;letter-spacing:.1em;animation:kpulse 1.6s infinite}
+.k-big{font-size:clamp(48px,14vw,92px);font-weight:900;line-height:1.05;font-variant-numeric:tabular-nums;color:#cfe9e0;font-family:"SF Mono",ui-monospace,Menlo,Consolas,monospace}
+.k-big.kw,.kw{color:var(--kg)}.k-big.kw{text-shadow:0 0 22px #00d991aa,0 0 60px #00d99155}.k-big.kl,.kl{color:var(--kd)}.k-big.kl{text-shadow:0 0 18px #ff4d6a66}
+i.kw,i.kl{font-style:normal}
+.k-sub{color:#7fb8a6;font-size:14px;margin-top:4px}
+.k-tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:10px;margin-bottom:6px}
+.k-tile{background:#06130f;border:1px solid #0b5f48;border-radius:12px;padding:10px 12px}
+.k-tile span{display:block;font-size:11px;letter-spacing:.18em;color:#7fb8a6;font-weight:700}.k-tile b{font-size:22px;font-variant-numeric:tabular-nums;color:#e9fff7}.k-tile small{font-size:12px;color:#7fb8a6;font-weight:400}
+.k-h{font-size:14px;letter-spacing:.2em;text-transform:uppercase;color:var(--kg);margin:18px 0 8px}
+.k-tw{overflow-x:auto}.k-t{width:100%;border-collapse:separate;border-spacing:0 6px;min-width:0}
+.k-t th{color:#7fb8a6;font-size:11px;letter-spacing:.12em;text-transform:uppercase;border:0;padding:4px 8px;white-space:nowrap}
+.k-t td{background:#06130f;border:0;border-top:1px solid #0b5f48;border-bottom:1px solid #0b5f48;padding:9px 8px;font-variant-numeric:tabular-nums;vertical-align:middle}
+.k-t td:first-child{border-left:1px solid #0b5f48;border-radius:10px 0 0 10px}.k-t td:last-child{border-right:1px solid #0b5f48;border-radius:0 10px 10px 0}
+.k-mk small{display:block;color:#5f8f7e;font-size:11px;word-break:break-all}
+.rW td{background:#08301f!important;border-color:#0e7a5c}.rL td{background:#2a0e15!important;border-color:#5a1a28}
+.bd{display:inline-block;min-width:44px;text-align:center;font-weight:900;border-radius:8px;padding:3px 10px;letter-spacing:.06em}
+.bw{background:var(--kg);color:#00231a;box-shadow:0 0 14px #00d991cc;animation:kpulse 2.2s infinite}.bl{background:#4a1220;color:#ff8da1;border:1px solid var(--kd)}.bo{background:#0f2744;color:#6fb4ff;border:1px solid #1f5fa8;animation:kpulse 1.6s infinite}.be{background:#222;color:#aaa}
+.sd{font-weight:800;border-radius:6px;padding:1px 8px;font-size:12px}.sd.yes{background:#073a2b;color:var(--kg)}.sd.no{background:#3a1d05;color:#ffb347}
+.k-note{color:#5f8f7e;font-size:12px;margin:10px 0 0}
+.k-empty{text-align:center;padding:26px 10px;color:#9cc9ba}.k-empty .k-h{font-size:22px}
+.k-radar{position:relative;width:110px;height:110px;margin:0 auto 6px}.k-radar i{position:absolute;inset:0;border:2px solid var(--kg);border-radius:50%;opacity:0;animation:kping 2.4s infinite}.k-radar i:nth-child(2){animation-delay:.8s}.k-radar i:nth-child(3){animation-delay:1.6s}.k-radar b{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-size:40px}
+@keyframes kping{0%{transform:scale(.3);opacity:.9}100%{transform:scale(1.15);opacity:0}}@keyframes kpulse{50%{opacity:.65}}@keyframes kspin{to{transform:rotate(1turn)}}
+@media(max-width:700px){.k-t thead{display:none}.k-t,.k-t tbody,.k-t tr,.k-t td{display:block;width:100%}.k-t tr{margin:0 0 10px;border:1px solid #0b5f48;border-radius:12px;overflow:hidden;background:#06130f}
+.k-t td{border:0!important;border-radius:0!important;display:flex;justify-content:space-between;gap:12px;padding:6px 12px;background:transparent!important;text-align:right}.k-t td:before{content:attr(data-l);color:#7fb8a6;font-size:11px;letter-spacing:.1em;text-transform:uppercase;text-align:left;flex:none}
+.k-mk{display:block!important;text-align:left!important}.k-mk:before{display:block;margin-bottom:2px}.rW{box-shadow:0 0 14px #00d99133}.k-tile b{font-size:19px}}
+@media(prefers-reduced-motion:reduce){.k-wrap *,.k-wrap *:before{animation:none!important}}
+
 </style></head><body><div class="wrap">
 <h1>Strategy Lab</h1>
-<p class="sub">Robinhood and Coinbase, viewed separately · updated Mon Dec 14, 6:25 PM CT · refreshes every minute. Numbers older than they should be are marked <span class="stale">stale since …</span>.</p>
+<p class="sub">Robinhood, Coinbase and Kalshi, viewed separately · updated Mon Dec 14, 6:25 PM CT · refreshes every minute. Numbers older than they should be are marked <span class="stale">stale since …</span>.</p>
 <nav class="tabs" role="tablist" aria-label="Account">
   <a class="tab rh active" id="tab-rh" role="tab" data-tab="rh" href="#rh" aria-controls="pane-rh" aria-selected="true">Robinhood</a>
   <a class="tab cb" id="tab-cb" role="tab" data-tab="cb" href="#cb" aria-controls="pane-cb" aria-selected="false">Coinbase</a>
+  <a class="tab ka" id="tab-kalshi" role="tab" data-tab="kalshi" href="#kalshi" aria-controls="pane-kalshi" aria-selected="false">Kalshi</a>
 </nav>
 <div class="pane active" id="pane-rh" role="tabpanel" aria-labelledby="tab-rh">
 <section class="card book rh">
@@ -158,15 +197,15 @@ html.tab-rh #pane-rh,html.tab-cb #pane-cb{display:block}
   <div class="track"><div class="fill" style="width:5.11%"></div><div class="rocket" style="left:5.11%">🚀</div><div class="ms" style="left:25.00%"><i></i><span>$1K</span></div><div class="ms" style="left:50.00%"><i></i><span>$10K</span></div><div class="ms" style="left:75.00%"><i></i><span>$100K</span></div><div class="ms" style="left:100.00%"><i></i><span>$1M</span></div></div>
   <div class="mstats"><div><b>6,248×</b><span>to $1M</span></div><div><b>6.2×</b><span>to $1,000</span></div>
   <div><b>4/17</b><span>wins</span></div><div><b class="up">1 W</b><span>win streak</span></div></div>
-  <div class="mlive idle"><div class="lv-top"><span class="pulse"></span>LIVE · HUNTING</div><div class="radar"></div><p>Flat · paused: HALT.</p><p class="small">Last scan 6:24:56 PM CT: 100 tokens checked, 0 with a momentum burst.</p></div>
+  <div class="mlive idle"><div class="lv-top"><span class="pulse"></span>LIVE · HUNTING</div><div class="radar"></div><p>Flat · paused: HALT.</p><p class="small">Last scan 6:25:26 PM CT: 100 tokens checked, 0 with a momentum burst.</p></div>
   <h3>Biggest wins</h3><div class="wins"><div class="win"><b>GTASZN</b><span class="up">+25.9%</span><small>+$115.29 · SOL · Nov 19</small></div><div class="win"><b>MINELIUS</b><span class="up">+18.0%</span><small>+$23.91 · SOL · Nov 23</small></div><div class="win"><b>GTASZN</b><span class="up">+8.9%</span><small>+$43.07 · SOL · Nov 18</small></div></div>
   <h3>Trade feed</h3><ul class='feed'><li class="w"><b>MINELIUS</b><span class="vchip">SOL</span><em class="up">+18.0%</em><span class="amt up">+$23.91</span><small>Nov 23 6:41 AM</small></li><li class="l"><b>FSDV15</b><span class="vchip">SOL</span><em class="dn">-28.1%</em><span class="amt dn">−$51.93</span><small>Nov 23 4:24 AM</small></li><li class="l"><b>UCASH</b><span class="vchip">SOL</span><em class="dn">-18.3%</em><span class="amt dn">−$41.33</span><small>Nov 22 11:07 PM</small></li><li class="l"><b>PUNANI</b><span class="vchip">SOL</span><em class="dn">-13.3%</em><span class="amt dn">−$34.64</span><small>Nov 21 1:19 PM</small></li><li class="l"><b>LOOSY</b><span class="vchip">SOL</span><em class="dn">-11.2%</em><span class="amt dn">−$32.87</span><small>Nov 20 8:32 AM</small></li><li class="l"><b>LOOSY</b><span class="vchip">SOL</span><em class="dn">-12.1%</em><span class="amt dn">−$40.16</span><small>Nov 20 6:24 AM</small></li><li class="l"><b>FIONA</b><span class="vchip">SOL</span><em class="dn">-11.9%</em><span class="amt dn">−$45.05</span><small>Nov 19 7:55 PM</small></li><li class="l"><b>OGTA</b><span class="vchip">SOL</span><em class="dn">-11.2%</em><span class="amt dn">−$47.58</span><small>Nov 19 5:25 PM</small></li><li class="l"><b>PIPI</b><span class="vchip">SOL</span><em class="dn">-24.4%</em><span class="amt dn">−$136.81</span><small>Nov 19 9:14 AM</small></li><li class="w"><b>GTASZN</b><span class="vchip">SOL</span><em class="up">+25.9%</em><span class="amt up">+$115.29</span><small>Nov 19 6:32 AM</small></li><li class="l"><b>FNDR</b><span class="vchip">SOL</span><em class="dn">-15.5%</em><span class="amt dn">−$81.94</span><small>Nov 18 10:23 PM</small></li><li class="w"><b>GTASZN</b><span class="vchip">SOL</span><em class="up">+8.9%</em><span class="amt up">+$43.07</span><small>Nov 18 8:46 PM</small></li><li class="l"><b>BTC</b><span class="vchip">CB top-3</span><em class="dn">-6.0%</em><span class="amt dn">−$23.39</span><small>Nov 18 3:56 PM</small></li><li class="l"><b>ETH</b><span class="vchip">CB top-3</span><em class="dn">-13.4%</em><span class="amt dn">−$18.93</span><small>Nov 12 9:03 PM</small></li></ul>
   <h3>Engine</h3>
   <p class="small"><b>Solana meme trader</b> · LIVE · HALT · wallet <a href="https://solscan.io/account/9QT4fceDtbM9euf5BdeuoBTdA3fC3d1w8B7AkCq4Vf4f" target="_blank" rel="noopener">9QT4…Vf4f</a> (157.30 USDC + 0.050 SOL) · P&amp;L −$330.04 on 12 trades.<br>
   Rules: all-in on the strongest 5-minute breakout with a volume surge and more buyers than sellers; liquidity $50K+, mint and freeze locked, RugCheck clean, sellable on Jupiter with &lt;3% impact. Price checked every second while holding. Bot stop −12%, sell half at +30% and more at +60%, trail 30% after +30%, last quarter can ride to +1000%, out by 75 min if it stalls, 4 h max.<br>
-  Watching now: no momentum bursts this minute (scan 6:24 PM CT).</p>
+  Watching now: no momentum bursts this minute (scan 6:25 PM CT).</p>
   <p class="small"><b>Coinbase day trader</b> · PAUSED: funds moved to Solana trader · 0 trades, +$0.00. <b>Coinbase top-3</b> · retired Nov 18 · 5 trades, −$69.37.</p>
-  <p class="small">Solana book as of Mon Dec 14, 6:24 PM CT.  Day trader is paused, so its clock is not expected to move.</p>
+  <p class="small">Solana book as of Mon Dec 14, 6:25 PM CT.  Day trader is paused, so its clock is not expected to move.</p>
 </section><section class="card">
   <h2>Paper / experiments</h2>
   <p class="say">Forward paper only — no live orders. Showing the current 3 best green (positive P&amp;L) sleeves on this venue that are not already on the live podium. Flat/negative paper bots keep testing in the background and stay off this list. All paper bankrolls use a $1,000 start for comparable sizing. Official paper P&amp;L still settles at the close; any open position on a card is also marked at the current public price so the equity is not stuck on yesterday's close.</p>
@@ -174,14 +213,14 @@ html.tab-rh #pane-rh,html.tab-cb #pane-cb{display:block}
   <div class="slot-top"><span class="pill paper">Paper</span></div>
   <h4>Fast bot: SOL 1-hour trend breakout 5x (200-hour filter)</h4>
   <p>Same as the SOL trend bot but only trades breakouts on the same side of the 200-hour average (instead of 100): an hourly close beyond the 24-hour high (low), long or short at 5x (Coinbase US SOL futures); stop 2 ATR (1-4%), no target, 3-ATR trailing stop after +1R, max 72h. $1,000 paper (added Dec 11, replaces the retired Solana v2 shadow).</p>
-  <p class="live-line">Equity <b>$4,481.95</b> · P&amp;L <b class="up">+$3,481.95</b> (+348.2%) · 1 open, 1 closed · start $1,000.00</p>
-  <p class="small">Open SOL-USD 80.62 sh bought Dec 14 @ $56.44 · now $55.59 live worth $4,481.95 (−$68.12)</p><p class="small"><span class="small">Official close Dec 14 · checked 6:24 PM CT. Paper rules still use the close; the equity above uses the current price on the open position.</span></p>
+  <p class="live-line">Equity <b>$4,485.18</b> · P&amp;L <b class="up">+$3,485.18</b> (+348.5%) · 1 open, 1 closed · start $1,000.00</p>
+  <p class="small">Open SOL-USD 80.62 sh bought Dec 14 @ $56.44 · now $55.63 live worth $4,485.18 (−$64.90)</p><p class="small"><span class="small">Official close Dec 14 · checked 6:24 PM CT. Paper rules still use the close; the equity above uses the current price on the open position.</span></p>
 </div><div class="slot">
   <div class="slot-top"><span class="pill paper">Paper</span></div>
   <h4>Fast bot: SOL 1-hour trend breakout 5x</h4>
   <p>Trades SOL when an hourly bar closes beyond its 24-hour high (low) on the same side of its 100-hour average, long or short at 5x (Coinbase US SOL futures allow 5x); stop 2 ATR (1-4%), no target, 3-ATR trailing stop after +1R, max 72h. $1,000 paper (added Dec 4, replaces the retired ETH squeeze bot).</p>
-  <p class="live-line">Equity <b>$4,235.67</b> · P&amp;L <b class="up">+$3,235.67</b> (+323.6%) · 1 open, 4 closed · start $1,000.00</p>
-  <p class="small">Open SOL-USD 76.19 sh bought Dec 14 @ $56.43 · now $55.59 live worth $4,235.67 (−$63.62)</p><p class="small"><span class="small">Official close Dec 14 · checked 6:24 PM CT. Paper rules still use the close; the equity above uses the current price on the open position.</span></p>
+  <p class="live-line">Equity <b>$4,238.71</b> · P&amp;L <b class="up">+$3,238.71</b> (+323.9%) · 1 open, 4 closed · start $1,000.00</p>
+  <p class="small">Open SOL-USD 76.19 sh bought Dec 14 @ $56.43 · now $55.63 live worth $4,238.71 (−$60.57)</p><p class="small"><span class="small">Official close Dec 14 · checked 6:24 PM CT. Paper rules still use the close; the equity above uses the current price on the open position.</span></p>
 </div><div class="slot">
   <div class="slot-top"><span class="pill paper">Paper</span></div>
   <h4>Fast bot: alt-coin rocket rider 3x</h4>
@@ -200,17 +239,21 @@ html.tab-rh #pane-rh,html.tab-cb #pane-cb{display:block}
   <p class="small">Last test added Mon Dec 14, 1:10 PM CT. </p>
 </section>
 </div>
+<div class="pane" id="pane-kalshi" role="tabpanel" aria-labelledby="tab-kalshi" hidden>
+<section class="k-wrap" data-wins="0"><div class="k-top"><h2 class="k-title">KALSHI <em>BOT</em> </h2><span class="k-badge">Bot trades only · updated Mon Dec 14, 6:25 PM CT</span></div><div class="k-hero"><div class="k-lab">TOTAL P&amp;L</div><div class="k-big">$0.00</div><div class="k-sub">0W – 0L · no trades yet · $0.00 at risk</div></div><div class="k-tiles"><div class="k-tile"><span>RECORD</span><b class=""><i class="kw">0W</i> – <i class="kl">0L</i></b></div><div class="k-tile"><span>WIN RATE</span><b class="" data-count="0" data-fmt="pct">0%</b></div><div class="k-tile"><span>TOTAL WAGERED</span><b class="" data-count="0.00" data-fmt="money0">$0.00</b></div><div class="k-tile"><span>TOTAL PAYOUT</span><b class="" data-count="0.00" data-fmt="money0">$0.00</b></div><div class="k-tile"><span>ROI</span><b class="" data-count="0.0" data-fmt="roi">+0.0%</b></div><div class="k-tile"><span>OPEN EXPOSURE</span><b class="" data-count="0.00" data-fmt="money0">$0.00</b></div></div><h3 class="k-h">Every trade</h3><div class="k-empty"><div class="k-radar"><i></i><i></i><i></i><b>🎯</b></div><h3 class="k-h">Awaiting first trade</h3><p>The Kalshi bot is scanning markets. Every bet it places will show up here with the amount wagered, the payout and a big <b class="kw">W</b> or <b class="kl">L</b>.</p></div><p class="k-note">Amount bet = contracts × price + fees. Payout = what Kalshi paid back ($1 per winning contract, or sale proceeds). P&amp;L is realized only; open trades count as exposure, not profit. Mike's own Kalshi positions are never included.</p></section>
+</div>
 </div>
 <script>
 (function(){
   function idFromHash(h){
     h = String(h || "").replace(/^#/, "").toLowerCase();
     if (h === "cb" || h === "coinbase") return "cb";
+    if (h === "kalshi") return "kalshi";
     return "rh";
   }
   function show(id){
-    id = (id === "cb") ? "cb" : "rh";
-    document.documentElement.classList.remove("tab-rh", "tab-cb");
+    id = (id === "cb" || id === "kalshi") ? id : "rh";
+    document.documentElement.classList.remove("tab-rh", "tab-cb", "tab-kalshi");
     document.documentElement.classList.add("tab-" + id);
     document.querySelectorAll(".tab").forEach(function(t){
       var on = t.getAttribute("data-tab") === id;
@@ -245,4 +288,35 @@ html.tab-rh #pane-rh,html.tab-cb #pane-cb{display:block}
     requestAnimationFrame(step);});
 })();
 </script>
+<script>
+(function(){
+  var F={money:function(v){return (v<0?"-":"+")+"$"+Math.abs(v).toFixed(2).replace(/\B(?=(\d{3})+(?!\d))/g,",")},
+    money0:function(v){return "$"+Math.abs(v).toFixed(2).replace(/\B(?=(\d{3})+(?!\d))/g,",")},
+    pct:function(v){return Math.round(v)+"%"},roi:function(v){return (v>=0?"+":"")+v.toFixed(1)+"%"}};
+  function run(){
+    var reduce=window.matchMedia&&matchMedia("(prefers-reduced-motion: reduce)").matches;
+    document.querySelectorAll("#pane-kalshi [data-count]").forEach(function(el){
+      var to=parseFloat(el.getAttribute("data-count")),f=F[el.getAttribute("data-fmt")]||F.money0;
+      var key="kc:"+el.getAttribute("data-fmt")+":"+(el.previousElementSibling?el.previousElementSibling.textContent:"hero");
+      var from=parseFloat(sessionStorage.getItem(key));if(isNaN(from))from=0;
+      sessionStorage.setItem(key,to);
+      if(reduce||from===to){el.textContent=f(to);return;}
+      var t0=null;function step(t){if(t0===null)t0=t;var p=Math.min(1,(t-t0)/1100),e=1-Math.pow(1-p,3);el.textContent=f(from+(to-from)*e);if(p<1)requestAnimationFrame(step);}
+      requestAnimationFrame(step);
+    });
+    var w=document.querySelector(".k-wrap"),n=w?parseInt(w.getAttribute("data-wins")||"0",10):0;
+    if(n>0&&!reduce){var prev=parseInt(sessionStorage.getItem("kwins")||"0",10);sessionStorage.setItem("kwins",n);if(n>prev&&document.documentElement.classList.contains("tab-kalshi"))confetti();}
+  }
+  function confetti(){
+    var c=document.createElement("canvas");c.style.cssText="position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:9999";
+    c.width=innerWidth;c.height=innerHeight;document.body.appendChild(c);var x=c.getContext("2d"),cols=["#00d991","#7affd4","#fff","#ffd34d","#ff6fa3"],P=[];
+    for(var i=0;i<140;i++)P.push({x:c.width/2,y:c.height*0.3,vx:(Math.random()-.5)*14,vy:-Math.random()*12-3,s:4+Math.random()*6,c:cols[i%5],r:Math.random()*6});
+    var t=0;(function f(){x.clearRect(0,0,c.width,c.height);P.forEach(function(p){p.vy+=.35;p.x+=p.vx;p.y+=p.vy;p.r+=.2;x.fillStyle=p.c;x.save();x.translate(p.x,p.y);x.rotate(p.r);x.fillRect(-p.s/2,-p.s/2,p.s,p.s*.6);x.restore();});
+      if(++t<110)requestAnimationFrame(f);else c.remove();})();
+  }
+  window.kalshiPlay=run;
+  if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",run);else run();
+  window.addEventListener("hashchange",function(){if((location.hash||"").toLowerCase()==="#kalshi")setTimeout(run,50);});
+})();
+<\/script>
 </body></html>
