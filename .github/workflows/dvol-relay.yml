@@ -1,0 +1,58 @@
+name: dvol-relay
+# Relays Deribit BTC DVOL 1h bars to the desk-failover Worker (Deribit blocks Cloudflare egress).
+# Public data only. Auth to the Worker: repo secret DESK_FAILOVER_FEED_TOKEN.
+on:
+  schedule:
+    - cron: '35 16 * * *'   # 11:35 EST (10:35 EDT): starts early, waits until 12:00:20 ET, posts through 12:10 ET
+    - cron: '35 15 * * *'   # 11:35 EDT
+    - cron: '17 * * * *'    # hourly keep-alive so the Worker always holds recent DVOL rows
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: dvol-relay
+  cancel-in-progress: false
+jobs:
+  relay:
+    runs-on: ubuntu-latest
+    timeout-minutes: 50
+    steps:
+      - name: Fetch DVOL and post to Worker
+        env:
+          FEED_TOKEN: ${{ secrets.DESK_FAILOVER_FEED_TOKEN }}
+          EVENT: ${{ github.event.schedule }}
+        run: |
+          python3 - <<'PY'
+          import json, os, time, urllib.request, datetime as dt
+          from zoneinfo import ZoneInfo
+          NY = ZoneInfo("America/New_York")
+          URL = "https://desk-failover.hiredrep.workers.dev/dvol"
+          tok = os.environ.get("FEED_TOKEN", "")
+          if not tok: raise SystemExit("DESK_FAILOVER_FEED_TOKEN not set")
+          def get(u):
+              for i in range(5):
+                  try:
+                      return json.load(urllib.request.urlopen(urllib.request.Request(u, headers={"User-Agent": "desk-dvol-relay"}), timeout=20))
+                  except Exception as e:
+                      print("fetch error", type(e).__name__); time.sleep(5 * (i + 1))
+              raise SystemExit("deribit unavailable")
+          def post():
+              now = int(time.time())
+              d = get("https://www.deribit.com/api/v2/public/get_volatility_index_data?currency=BTC&start_timestamp=%d&end_timestamp=%d&resolution=3600" % ((now - 30 * 3600) * 1000, now * 1000))
+              rows = d["result"]["data"]
+              body = json.dumps({"rows": rows, "src": "github-actions", "run": os.environ.get("GITHUB_RUN_ID", "")}).encode()
+              req = urllib.request.Request(URL, data=body, method="POST", headers={"Authorization": "Bearer " + tok, "Content-Type": "application/json", "User-Agent": "desk-dvol-relay"})
+              r = urllib.request.urlopen(req, timeout=30)
+              print(dt.datetime.now(NY).isoformat(timespec="seconds"), "posted", len(rows), "rows ->", r.status, r.read().decode()[:200].replace("\n", " "))
+          now = dt.datetime.now(NY)
+          sched = os.environ.get("EVENT", "")
+          noon_job = sched in ("35 16 * * *", "35 15 * * *") or os.environ.get("GITHUB_EVENT_NAME") == "workflow_dispatch" and False
+          target = now.replace(hour=12, minute=0, second=20, microsecond=0)
+          end = now.replace(hour=12, minute=10, second=30, microsecond=0)
+          if noon_job and now < target and (target - now).total_seconds() < 45 * 60:
+              time.sleep((target - now).total_seconds())
+          post()
+          if noon_job:
+              while dt.datetime.now(NY) < end:   # keep posting fresh rows through the 12:00-12:10 ET entry window
+                  time.sleep(60); post()
+          PY
