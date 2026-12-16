@@ -1,0 +1,365 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>LoopBloom Spirograph · Starter Set (sample site)</title>
+<meta name="description" content="Sample storefront for a 3D-printed spirograph starter set: hold-down frame, five anti-slip gears, and a live pattern playground.">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'><circle cx='32' cy='32' r='30' fill='%23ff4fa3'/><path d='M32 8c8 10 8 16 0 24-8-8-8-14 0-24zm0 48c-8-10-8-16 0-24 8 8 8 14 0 24zM8 32c10-8 16-8 24 0-8 8-14 8-24 0zm48 0c-10 8-16 8-24 0 8-8 14-8 24 0z' fill='%23fff'/></svg>">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<div class="sample-bar">Sample site · front end only · brand, price and reviews are placeholders</div>
+
+<header class="nav" id="top">
+  <div class="wrap nav-in">
+    <a class="logo" href="#top" aria-label="LoopBloom home">
+      <svg class="logo-mark" viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="29" fill="#fff" stroke="#1d1b3a" stroke-width="3"/><g fill="none" stroke-width="2.2"><ellipse cx="32" cy="32" rx="22" ry="8" stroke="#ff4fa3"/><ellipse cx="32" cy="32" rx="22" ry="8" stroke="#7b5cff" transform="rotate(60 32 32)"/><ellipse cx="32" cy="32" rx="22" ry="8" stroke="#16c2b3" transform="rotate(120 32 32)"/></g></svg>
+      <span>Loop<span class="logo-b">Bloom</span></span>
+    </a>
+    <nav class="nav-links" aria-label="Main">
+      <a href="#play">Playground</a>
+      <a href="#noslip">No-slip design</a>
+      <a href="#box">In the box</a>
+      <a href="#gallery">Gallery</a>
+      <a href="#faq">FAQ</a>
+    </nav>
+    <div class="nav-actions">
+      <a class="btn btn-primary btn-sm" href="#buy">Shop the Starter Set</a>
+      <button class="cart-btn" id="cartBtn" aria-label="Open cart" aria-controls="cartDrawer">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 4h2.2l2.3 11.2a2 2 0 0 0 2 1.6h7.8a2 2 0 0 0 2-1.5L21 8H6.2" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><circle cx="10" cy="20" r="1.6" fill="currentColor"/><circle cx="17" cy="20" r="1.6" fill="currentColor"/></svg>
+        <span class="cart-count" id="cartCount">0</span>
+      </button>
+      <button class="menu-btn" id="menuBtn" aria-label="Open menu" aria-expanded="false">☰</button>
+    </div>
+  </div>
+</header>
+
+<main id="main">
+<!-- ================= HERO ================= -->
+<section class="hero" id="hero">
+  <canvas id="heroCanvas" class="hero-canvas" aria-hidden="true"></canvas>
+  <div class="hero-blobs" aria-hidden="true"><span></span><span></span><span></span></div>
+  <div class="wrap hero-in">
+    <div class="hero-copy">
+      <p class="eyebrow reveal"><span class="dot"></span> New! The 3D-printed spirograph that stays put</p>
+      <h1 class="reveal">Spin it. Trace it.<br><span class="hl">Watch the magic <span class="squiggle">bloom<svg viewBox="0 0 200 18" preserveAspectRatio="none" aria-hidden="true"><path d="M4 12 C 40 2, 70 18, 104 9 S 170 4, 196 11" fill="none" stroke="#ffd23f" stroke-width="7" stroke-linecap="round"/></svg></span>.</span></h1>
+      <p class="lead reveal">One weighted hold-down frame, five colorful gears and a pen. Roll a gear around the inside of the ring and loops, lace and flowers appear like magic. Made for families who love to draw together.</p>
+      <div class="hero-cta reveal">
+        <a class="btn btn-primary btn-lg" href="#play"><span class="btn-ico">✎</span> Try it live</a>
+        <a class="btn btn-ghost btn-lg" href="#buy">Get the Starter Set · <span data-price>$34</span></a>
+      </div>
+      <ul class="hero-chips reveal">
+        <li>🖐 Weighted frame that won't wander</li>
+        <li>🦷 Anti-slip 14.5° teeth</li>
+        <li>📄 Designs 5.7–5.9 in, fits a sheet of paper</li>
+      </ul>
+    </div>
+    <div class="hero-art reveal">
+      <div class="hero-card">
+        <img src="images/starter_hero.webp" width="1800" height="1200" alt="Render of the Starter Set: blue hold-down frame with the pink 60-tooth gear and a pen, surrounded by the orange 63, lime 27, yellow 32 and cyan trefoil gears, on paper with drawn patterns.">
+        <span class="sticker sticker-a">6 printed parts</span>
+        <span class="sticker sticker-b">Real 3D render</span>
+      </div>
+    </div>
+  </div>
+  <div class="hero-wave" aria-hidden="true"><svg viewBox="0 0 1440 90" preserveAspectRatio="none"><path d="M0 50 C 240 90, 480 0, 720 40 S 1200 90, 1440 30 L1440 90 L0 90Z" fill="#fffdf7"/></svg></div>
+</section>
+
+<!-- ================= MARQUEE ================= -->
+<div class="marquee" aria-hidden="true"><div class="marquee-track" id="marquee"></div></div>
+
+<!-- ================= PLAYGROUND ================= -->
+<section class="section play" id="play">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <p class="kicker">🎨 The playground</p>
+      <h2>Try it before you spin it</h2>
+      <p>Pick a gear, choose a pen hole and a color, then press <b>Play</b> or <b>drag the gear</b> around the ring. Every curve is real rolling math from the actual tooth counts, so these are the patterns the printed set draws.</p>
+    </div>
+
+    <div class="play-grid reveal">
+      <div class="stage-wrap">
+        <canvas id="stage" class="stage" width="900" height="900" aria-label="Spirograph playground. Drag the gear around the ring to draw."></canvas>
+        <div class="stage-hint" id="stageHint">👆 Drag the gear around the ring</div>
+        <div class="stage-badge" id="stageBadge">Gear 32 · hole 10</div>
+      </div>
+
+      <div class="controls">
+        <div class="ctl">
+          <div class="ctl-label"><span>1 · Pick a gear</span><small id="gearInfo"></small></div>
+          <div class="gear-pick" id="gearPick" role="radiogroup" aria-label="Gear"></div>
+        </div>
+        <div class="ctl">
+          <div class="ctl-label"><label for="holeRange">2 · Pen hole</label><small id="holeInfo"></small></div>
+          <input type="range" id="holeRange" min="1" max="10" value="10" class="range">
+          <div class="hole-ends"><span>inner · small loops</span><span>outer · big loops</span></div>
+        </div>
+        <div class="ctl">
+          <div class="ctl-label"><span>3 · Pen color</span></div>
+          <div class="swatches" id="swatches" role="radiogroup" aria-label="Pen color"></div>
+        </div>
+        <div class="ctl">
+          <div class="ctl-label"><span>4 · Draw!</span></div>
+          <div class="btn-row">
+            <button class="btn btn-primary" id="playBtn">▶ Play</button>
+            <button class="btn btn-soft" id="finishBtn">⏩ Finish</button>
+            <button class="btn btn-soft" id="shiftBtn" title="Start the next layer a few teeth over">↻ Shift start</button>
+          </div>
+          <div class="speed"><label for="speedRange">Speed</label><input type="range" id="speedRange" min="1" max="10" value="5" class="range"></div>
+        </div>
+        <div class="ctl">
+          <div class="btn-row">
+            <button class="btn btn-ghost" id="undoBtn">↶ Undo layer</button>
+            <button class="btn btn-ghost" id="clearBtn">🧽 Clear</button>
+            <button class="btn btn-accent" id="saveBtn">⬇ Save PNG</button>
+          </div>
+        </div>
+        <div class="ctl presets">
+          <div class="ctl-label"><span>✨ Surprise me</span></div>
+          <div class="btn-row">
+            <button class="btn btn-soft" id="randomBtn">🎲 Random pattern</button>
+            <button class="btn btn-soft" id="rainbowBtn">🌈 Rainbow layers</button>
+          </div>
+        </div>
+        <p class="play-note">Tip: change the color or hole and draw again to layer patterns on top of each other.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= HOW IT WORKS ================= -->
+<section class="section how" id="how">
+  <div class="wrap">
+    <div class="sec-head reveal"><p class="kicker">🪄 So easy</p><h2>Three steps to a masterpiece</h2></div>
+    <ol class="steps">
+      <li class="step reveal"><div class="step-num">1</div><div class="step-ico">🪙</div><h3>Set the frame</h3><p>Tape your paper down, drop 3 quarters into each corner pocket, and rest your hand on the wide palm deck.</p></li>
+      <li class="step reveal"><div class="step-num">2</div><div class="step-ico">⚙️</div><h3>Drop in a gear</h3><p>Mesh a gear's teeth with the ring and tuck its rim under the lip. Pop a pen into any hole.</p></li>
+      <li class="step reveal"><div class="step-num">3</div><div class="step-ico">🌈</div><h3>Roll and reveal</h3><p>Guide the pen around the ring, switch colors and holes, and watch your pattern bloom.</p></li>
+    </ol>
+  </div>
+</section>
+
+<!-- ================= NO SLIP ================= -->
+<section class="section noslip" id="noslip">
+  <div class="wrap">
+    <div class="sec-head reveal light"><p class="kicker">🔒 Why it won't slip</p><h2>Built so the design doesn't get ruined</h2><p>The two classic spirograph fails: the ring slides, or the gear jumps a tooth. The Starter Set is designed against both.</p></div>
+
+    <div class="feat-grid">
+      <article class="feat reveal">
+        <div class="anim anim-weight" aria-hidden="true">
+          <svg viewBox="0 0 240 170">
+            <rect x="30" y="30" width="180" height="120" rx="26" fill="#5aa9ff" stroke="#1d1b3a" stroke-width="4"/>
+            <circle cx="120" cy="90" r="40" fill="#fffdf7" stroke="#1d1b3a" stroke-width="4"/>
+            <g class="coin c1"><ellipse cx="58" cy="58" rx="15" ry="9" fill="#d9d9e3" stroke="#1d1b3a" stroke-width="3"/></g>
+            <g class="coin c2"><ellipse cx="182" cy="58" rx="15" ry="9" fill="#d9d9e3" stroke="#1d1b3a" stroke-width="3"/></g>
+            <g class="coin c3"><ellipse cx="58" cy="122" rx="15" ry="9" fill="#d9d9e3" stroke="#1d1b3a" stroke-width="3"/></g>
+            <g class="coin c4"><ellipse cx="182" cy="122" rx="15" ry="9" fill="#d9d9e3" stroke="#1d1b3a" stroke-width="3"/></g>
+            <g class="palm"><path d="M112 8c0 14 0 22 0 30m14-32c0 14 0 24 0 32m-28-26c0 12 2 20 4 28m42-22c0 10-2 18-4 26" stroke="#ffcfa8" stroke-width="9" stroke-linecap="round" fill="none"/><rect x="92" y="36" width="58" height="40" rx="18" fill="#ffcfa8" stroke="#1d1b3a" stroke-width="3"/></g>
+          </svg>
+        </div>
+        <h3>A frame you can hold down</h3>
+        <p>The thin ring became a <b>236 mm (9.3 in) rounded-square frame</b> with a flat palm deck and finger grips, so your whole hand can rest on it. Four corner pockets each hold <b>3 quarters</b> as weights.</p>
+      </article>
+
+      <article class="feat reveal">
+        <div class="anim anim-grip" aria-hidden="true">
+          <svg viewBox="0 0 240 170">
+            <rect x="16" y="118" width="208" height="14" rx="3" fill="#fff" stroke="#1d1b3a" stroke-width="3"/>
+            <g class="frame-under">
+              <rect x="34" y="70" width="172" height="44" rx="8" fill="#5aa9ff" stroke="#1d1b3a" stroke-width="4"/>
+              <rect x="58" y="112" width="20" height="7" rx="3" fill="#7ad36b" class="putty"/>
+              <rect x="162" y="112" width="20" height="7" rx="3" fill="#7ad36b" class="putty"/>
+              <rect x="110" y="112" width="20" height="7" rx="3" fill="#7ad36b" class="putty"/>
+            </g>
+            <g class="pin p1"><path d="M84 30v52" stroke="#1d1b3a" stroke-width="4" stroke-linecap="round"/><circle cx="84" cy="26" r="9" fill="#ff4fa3" stroke="#1d1b3a" stroke-width="3"/></g>
+            <g class="pin p2"><path d="M156 30v52" stroke="#1d1b3a" stroke-width="4" stroke-linecap="round"/><circle cx="156" cy="26" r="9" fill="#ff4fa3" stroke="#1d1b3a" stroke-width="3"/></g>
+          </svg>
+        </div>
+        <h3>Three ways to stay put</h3>
+        <p>Weight from the coins, grip from <b>putty pockets underneath</b>, and <b>pin holes</b> if you want to pin it to foam board. It sits flat all the way round, so it can't rock.</p>
+      </article>
+
+      <article class="feat reveal">
+        <div class="anim anim-lip" aria-hidden="true">
+          <svg viewBox="0 0 240 170">
+            <rect x="10" y="140" width="220" height="10" fill="#fff" stroke="#1d1b3a" stroke-width="3"/>
+            <path d="M150 140V60h80v80z" fill="#5aa9ff" stroke="#1d1b3a" stroke-width="4"/>
+            <path d="M150 60H104v22h46z" fill="#5aa9ff" stroke="#1d1b3a" stroke-width="4"/>
+            <rect x="40" y="92" width="100" height="48" fill="#ff7ab8" stroke="#1d1b3a" stroke-width="4"/>
+            <g class="lift-arrow"><path d="M90 80V44m-10 12 10-12 10 12" stroke="#ff4fa3" stroke-width="5" fill="none" stroke-linecap="round" stroke-linejoin="round"/></g>
+            <text x="120" y="30" text-anchor="middle" font-size="15" font-weight="700" fill="#fff">lip</text>
+            <path d="M120 34v22" stroke="#fff" stroke-width="2"/>
+          </svg>
+        </div>
+        <h3>A lip that keeps the gear in</h3>
+        <p>A <b>captive lip</b> hangs over the edge of the gear, so it can't tilt or lift out of mesh. That's the other common way gears skip.</p>
+      </article>
+
+      <article class="feat reveal">
+        <div class="anim anim-teeth" aria-hidden="true">
+          <svg viewBox="0 0 240 170">
+            <g class="teeth-a" fill="#ff7ab8" stroke="#1d1b3a" stroke-width="3" stroke-linejoin="round">
+              <path d="M0 120h240v50H0z"/>
+              <path d="M14 120l6-26h16l6 26zM62 120l6-26h16l6 26zM110 120l6-26h16l6 26zM158 120l6-26h16l6 26zM206 120l6-26h16l6 26z"/>
+            </g>
+            <g class="teeth-b" fill="#ffd23f" stroke="#1d1b3a" stroke-width="3" stroke-linejoin="round">
+              <path d="M0 0h240v52H0z"/>
+              <path d="M38 52l6 26h16l6-26zM86 52l6 26h16l6-26zM134 52l6 26h16l6-26zM182 52l6 26h16l6-26z"/>
+            </g>
+            <g class="contact"><circle cx="50" cy="86" r="6" fill="#16c2b3"/><circle cx="98" cy="86" r="6" fill="#16c2b3"/><circle cx="146" cy="86" r="6" fill="#16c2b3"/></g>
+          </svg>
+        </div>
+        <h3>Low-angle teeth that grip</h3>
+        <p>Pen pressure partly pushes a gear away from the ring. Our <b>14.5° teeth</b> cut that push-out force by <b>29%</b> compared with standard 20° teeth, and about <b>2.7 teeth</b> stay in contact at once.</p>
+      </article>
+    </div>
+
+    <div class="noslip-photos">
+      <figure class="reveal"><img src="images/03_hold_features.webp" loading="lazy" alt="Render of the hold-down frame from the top, showing the palm deck and coin pockets, and from underneath, showing putty pockets and pin holes."><figcaption>Top: palm deck and coin pockets. Underside: putty pockets and pin holes.</figcaption></figure>
+      <figure class="reveal"><img src="images/04_cross_section_tooth_lip.webp" loading="lazy" alt="Engineering cross-section showing the captive lip over the gear, a plan view of meshing 14.5 degree teeth, and a chart of push-out force by tooth angle."><figcaption>Cross-section of the lip and teeth, with the push-out force comparison.</figcaption></figure>
+    </div>
+  </div>
+</section>
+
+<!-- ================= IN THE BOX ================= -->
+<section class="section box" id="box">
+  <div class="wrap">
+    <div class="sec-head reveal"><p class="kicker">📦 What's in the box</p><h2>The Starter Set: 6 printed parts</h2><p>3D printed in PLA. Each gear brings its own family of patterns.</p></div>
+    <div class="box-grid">
+      <figure class="box-hero reveal"><img src="images/starter_layout.webp" loading="lazy" alt="Top-view render of the Starter Set parts: the blue hold-down frame and five gears, labeled 63, 60, trefoil 40, 32 and 27 teeth."></figure>
+      <ul class="parts">
+        <li class="part reveal"><span class="sw" style="--c:#2f7df6"></span><div><h3>Hold-down frame · 84 inner teeth</h3><p>236 mm rounded square with palm deck, finger grips, 4 coin pockets, putty pockets and pin holes.</p></div></li>
+        <li class="part reveal"><span class="sw" style="--c:#f2851a"></span><div><h3>Gear 63 · 31 pen holes</h3><p>4 big sweeping lobes. Great for layered rainbow twists.</p></div></li>
+        <li class="part reveal"><span class="sw" style="--c:#ee5a86"></span><div><h3>Gear 60 · 29 pen holes</h3><p>7 bold loops, perfect for multi-color blooms.</p></div></li>
+        <li class="part reveal"><span class="sw" style="--c:#8fe3f5"></span><div><h3>Trefoil gear · 40 teeth · 16 pen holes</h3><p>A rounded-triangle gear that draws shapes round gears can't.</p></div></li>
+        <li class="part reveal"><span class="sw" style="--c:#f5e642"></span><div><h3>Gear 32 · 10 pen holes</h3><p>21-strand ribbons and flowers.</p></div></li>
+        <li class="part reveal"><span class="sw" style="--c:#b5e34d"></span><div><h3>Gear 27 · 7 pen holes</h3><p>Dense 28-petal lace.</p></div></li>
+      </ul>
+    </div>
+    <p class="box-note reveal">Colors shown are from the design renders and may differ from the filament used for your set.</p>
+  </div>
+</section>
+
+<!-- ================= GALLERY ================= -->
+<section class="section gallery" id="gallery">
+  <div class="wrap">
+    <div class="sec-head reveal"><p class="kicker">🖼️ Pattern gallery</p><h2>Look what five gears can do</h2><p>Every pattern here was drawn by rolling the Starter Set's real gears inside the 84-tooth frame.</p></div>
+    <div class="gal-grid" id="galGrid">
+      <figure class="gal reveal" data-full="images/pattern_g63_four.webp"><img src="images/pattern_g63_four.webp" loading="lazy" alt="Four-leaf loop pattern"><figcaption><b>Four-Leaf Loops</b><span>Gear 63</span></figcaption></figure>
+      <figure class="gal reveal" data-full="images/pattern_g60_seven.webp"><img src="images/pattern_g60_seven.webp" loading="lazy" alt="Seven big loops pattern"><figcaption><b>Seven Big Loops</b><span>Gear 60</span></figcaption></figure>
+      <figure class="gal reveal" data-full="images/pattern_g32_21.webp"><img src="images/pattern_g32_21.webp" loading="lazy" alt="21 strand flower pattern"><figcaption><b>21-Strand Flower</b><span>Gear 32</span></figcaption></figure>
+      <figure class="gal reveal" data-full="images/pattern_g27_28.webp"><img src="images/pattern_g27_28.webp" loading="lazy" alt="28 petal lace pattern"><figcaption><b>28-Petal Lace</b><span>Gear 27</span></figcaption></figure>
+      <figure class="gal reveal" data-full="images/pattern_t40_trefoil.webp"><img src="images/pattern_t40_trefoil.webp" loading="lazy" alt="Trefoil weave pattern"><figcaption><b>Trefoil Weave</b><span>Trefoil 40</span></figcaption></figure>
+      <figure class="gal reveal" data-full="images/pattern_g60_bloom.webp"><img src="images/pattern_g60_bloom.webp" loading="lazy" alt="Four color bloom pattern"><figcaption><b>Four-Color Bloom</b><span>Gear 60 · 4 holes</span></figcaption></figure>
+      <figure class="gal reveal" data-full="images/pattern_g63_rainbow.webp"><img src="images/pattern_g63_rainbow.webp" loading="lazy" alt="Rainbow twist pattern"><figcaption><b>Rainbow Twist</b><span>Gear 63 · shifted starts</span></figcaption></figure>
+      <figure class="gal reveal" data-full="images/pattern_trio_mandala.webp"><img src="images/pattern_trio_mandala.webp" loading="lazy" alt="Three gear mandala pattern"><figcaption><b>Three-Gear Mandala</b><span>Gears 27, 32 and 60</span></figcaption></figure>
+      <figure class="gal reveal" data-full="images/pattern_trefoil_galaxy.webp"><img src="images/pattern_trefoil_galaxy.webp" loading="lazy" alt="Trefoil and lace pattern"><figcaption><b>Trefoil + Lace</b><span>Trefoil 40 + Gear 27</span></figcaption></figure>
+      <figure class="gal reveal" data-full="images/pattern_g63_inner.webp"><img src="images/pattern_g63_inner.webp" loading="lazy" alt="Nested four leaf pattern"><figcaption><b>Nested Four-Leaf</b><span>Gear 63 · 3 holes</span></figcaption></figure>
+      <figure class="gal reveal" data-full="images/pattern_g32_layers.webp"><img src="images/pattern_g32_layers.webp" loading="lazy" alt="Ribbon layers pattern"><figcaption><b>Ribbon Layers</b><span>Gear 32 · 3 holes</span></figcaption></figure>
+      <figure class="gal reveal" data-full="images/pattern_party.webp"><img src="images/pattern_party.webp" loading="lazy" alt="Starter party pattern"><figcaption><b>Starter Party</b><span>Gear 60 + 27 + Trefoil</span></figcaption></figure>
+    </div>
+    <p class="center reveal"><a class="btn btn-primary" href="#play">Make your own in the playground →</a></p>
+  </div>
+</section>
+
+<!-- ================= BUY ================= -->
+<section class="section buy" id="buy">
+  <div class="wrap buy-grid">
+    <div class="buy-media reveal">
+      <div class="buy-main"><img id="buyMain" src="images/starter_hero.webp" alt="Starter Set render"></div>
+      <div class="thumbs" id="thumbs">
+        <button class="thumb active" data-src="images/starter_hero.webp" aria-label="Show the set in use"><img src="images/starter_hero.webp" alt=""></button>
+        <button class="thumb" data-src="images/starter_layout.webp" aria-label="Show all parts"><img src="images/starter_layout.webp" alt=""></button>
+        <button class="thumb" data-src="images/03b_corner_closeup.webp" aria-label="Show a corner close-up"><img src="images/03b_corner_closeup.webp" alt=""></button>
+        <button class="thumb" data-src="images/pattern_trio_mandala.webp" aria-label="Show a sample pattern"><img src="images/pattern_trio_mandala.webp" alt=""></button>
+      </div>
+    </div>
+    <div class="buy-info reveal">
+      <p class="kicker">The first LoopBloom set</p>
+      <h2>Spirograph Starter Set</h2>
+      <div class="price-row"><span class="price" data-price>$34</span><span class="price-note">placeholder price</span></div>
+      <p>The hold-down frame plus five gears: 63, 60, 32, 27 and the trefoil. Enough variety for big loops, dense lace and shapes round gears can't make.</p>
+      <ul class="specs">
+        <li><b>Frame</b> 236 mm (9.3 in) rounded square, 84 inner teeth</li>
+        <li><b>Hold-down</b> palm deck, finger grips, coin pockets, putty pockets, pin holes</li>
+        <li><b>Teeth</b> 14.5° anti-slip teeth, captive lip</li>
+        <li><b>Design size</b> about 5.7–5.9 in across</li>
+        <li><b>Pens</b> ballpoint, gel and fine-liner (thick markers won't fit)</li>
+        <li><b>Material</b> 3D printed in PLA</li>
+      </ul>
+      <div class="buy-actions">
+        <div class="qty"><button id="qtyMinus" aria-label="Decrease quantity">−</button><span id="qtyVal">1</span><button id="qtyPlus" aria-label="Increase quantity">+</button></div>
+        <button class="btn btn-primary btn-lg" id="addBtn">Add to cart</button>
+      </div>
+      <p class="fineprint">Sample site: checkout isn't connected. Pens, paper and coins are not included.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ================= SAMPLE REVIEWS ================= -->
+<section class="section reviews" id="reviews">
+  <div class="wrap">
+    <div class="sec-head reveal"><p class="kicker">💬 Reviews</p><h2>What people might say</h2><p>Placeholder cards to show the layout. These are not real customer reviews.</p></div>
+    <div class="rev-grid">
+      <blockquote class="rev reveal"><span class="tag">Sample review</span><div class="stars">★★★★★</div><p>“Placeholder text: the frame stayed put while my kid drew a whole rainbow.”</p><footer>— Sample reviewer</footer></blockquote>
+      <blockquote class="rev reveal"><span class="tag">Sample review</span><div class="stars">★★★★★</div><p>“Placeholder text: the trefoil gear makes the coolest shapes.”</p><footer>— Sample reviewer</footer></blockquote>
+      <blockquote class="rev reveal"><span class="tag">Sample review</span><div class="stars">★★★★★</div><p>“Placeholder text: easy to layer colors into a mandala.”</p><footer>— Sample reviewer</footer></blockquote>
+    </div>
+  </div>
+</section>
+
+<!-- ================= COMING SOON ================= -->
+<section class="section soon" id="soon">
+  <div class="wrap">
+    <div class="sec-head reveal"><p class="kicker">🚀 Coming soon</p><h2>More sets are on the way</h2></div>
+    <div class="soon-grid">
+      <div class="soon-card reveal"><canvas class="soon-canvas" data-kind="sun"></canvas><h3>Set #2</h3><p>Something new to spin. Details coming soon.</p><span class="soon-pill">Coming soon</span></div>
+      <div class="soon-card reveal"><canvas class="soon-canvas" data-kind="rack"></canvas><h3>Set #3</h3><p>More gears, more patterns. Details coming soon.</p><span class="soon-pill">Coming soon</span></div>
+      <div class="soon-card reveal soon-cta"><div class="soon-q">?</div><h3>Got an idea?</h3><p>Placeholder: a spot for future sets and bundles.</p><span class="soon-pill">Coming soon</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= FAQ ================= -->
+<section class="section faq" id="faq">
+  <div class="wrap narrow">
+    <div class="sec-head reveal"><p class="kicker">❓ FAQ</p><h2>Questions, answered</h2></div>
+    <div class="faqs reveal">
+      <details open><summary>What pens work with it?</summary><p>Ballpoint, gel and fine-liner pens fit the pen holes. Thick markers won't fit.</p></details>
+      <details><summary>How big are the designs?</summary><p>About 5.7–5.9 inches across when you use a gear's outermost hole, so a full design fits on a normal sheet of paper. Inner holes make smaller patterns.</p></details>
+      <details><summary>How do I keep the frame from moving?</summary><p>Put 3 quarters in each of the 4 corner pockets, rest your hand on the palm deck or a finger grip, and tape the paper down. For extra grip, add putty to the pockets underneath or use the pin holes with foam board.</p></details>
+      <details><summary>What keeps the gear from slipping?</summary><p>The 14.5° teeth reduce the force pushing the gear out of mesh by 29% compared with standard 20° teeth, about 2.7 teeth stay in contact at once, and a captive lip stops the gear lifting out.</p></details>
+      <details><summary>What's it made of?</summary><p>3D-printed PLA.</p></details>
+      <details><summary>Will there be more sets?</summary><p>Yes, more spirograph sets are planned. This sample site shows the Starter Set only.</p></details>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer class="footer">
+  <div class="wrap footer-in">
+    <div><a class="logo" href="#top"><svg class="logo-mark" viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="29" fill="#fff" stroke="#1d1b3a" stroke-width="3"/><g fill="none" stroke-width="2.2"><ellipse cx="32" cy="32" rx="22" ry="8" stroke="#ff4fa3"/><ellipse cx="32" cy="32" rx="22" ry="8" stroke="#7b5cff" transform="rotate(60 32 32)"/><ellipse cx="32" cy="32" rx="22" ry="8" stroke="#16c2b3" transform="rotate(120 32 32)"/></g></svg><span>Loop<span class="logo-b">Bloom</span></span></a><p>Sample storefront. Brand name, price, shipping and reviews are placeholders.</p></div>
+    <div class="foot-links"><a href="#play">Playground</a><a href="#noslip">No-slip design</a><a href="#box">In the box</a><a href="#buy">Starter Set</a></div>
+  </div>
+</footer>
+
+<!-- ================= CART DRAWER ================= -->
+<div class="overlay" id="overlay" hidden></div>
+<aside class="drawer" id="cartDrawer" aria-label="Cart" aria-hidden="true">
+  <div class="drawer-head"><h2>Your cart</h2><button class="icon-btn" id="cartClose" aria-label="Close cart">✕</button></div>
+  <div class="drawer-body" id="cartBody"></div>
+  <div class="drawer-foot" id="cartFoot"></div>
+</aside>
+
+<!-- lightbox -->
+<div class="lightbox" id="lightbox" hidden role="dialog" aria-modal="true" aria-label="Pattern preview"><button class="icon-btn lb-close" id="lbClose" aria-label="Close">✕</button><img id="lbImg" alt=""><p id="lbCap"></p></div>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<canvas id="confetti" class="confetti" aria-hidden="true"></canvas>
+
+<script src="gears-data.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
