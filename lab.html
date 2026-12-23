@@ -69,46 +69,9 @@ html.tab-rh #pane-rh,html.tab-cb #pane-cb{display:block}
 @media(prefers-reduced-motion:reduce){.moon *{animation:none!important}}
 
 
-.tab.ka.active,.tab.ka:focus{color:#00d991;border-bottom-color:#00d991;text-shadow:0 0 12px #00d99166}
-html.tab-kalshi #pane-kalshi{display:block}
-.k-wrap,.k-wrap *{box-sizing:border-box}.k-wrap{--kg:#00d991;--kd:#ff4d6a;background:radial-gradient(120% 80% at 50% -10%,#06382b 0,#07110e 55%,#050a09 100%);border:1px solid #0b5f48;border-radius:18px;padding:18px;margin-bottom:16px;box-shadow:0 0 40px #00d99118 inset,0 0 30px #00d99112}
-.k-top{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px}
-.k-title{font-size:26px;font-weight:900;letter-spacing:.12em;margin:0;color:#e9fff7;display:block}.k-title em{font-style:normal;color:var(--kg);text-shadow:0 0 14px #00d991aa}
-.k-fire{font-size:14px;letter-spacing:0;background:#3a1d05;color:#ffb347;border:1px solid #ff9f1a;border-radius:999px;padding:2px 10px;margin-left:8px;animation:kpulse 1.4s infinite}
-.k-badge{font-size:12px;color:#7fb8a6;border:1px solid #0b5f48;border-radius:999px;padding:3px 10px}
-.k-hero{text-align:center;margin:16px 0;padding:22px 10px;border-radius:16px;background:linear-gradient(135deg,#041a14,#0a2a21);border:1px solid #0e7a5c;position:relative;overflow:hidden}
-.k-hero:before{content:"";position:absolute;inset:-50%;background:conic-gradient(from 0deg,transparent,#00d99122,transparent 30%);animation:kspin 6s linear infinite}
-.k-hero>*{position:relative}
-.k-lab{font-size:13px;letter-spacing:.3em;color:#7fb8a6;font-weight:700}.k-live{color:var(--kg);margin-left:8px;letter-spacing:.1em;animation:kpulse 1.6s infinite}
-.k-big{font-size:clamp(48px,14vw,92px);font-weight:900;line-height:1.05;font-variant-numeric:tabular-nums;color:#cfe9e0;font-family:"SF Mono",ui-monospace,Menlo,Consolas,monospace}
-.k-big.kw,.kw{color:var(--kg)}.k-big.kw{text-shadow:0 0 22px #00d991aa,0 0 60px #00d99155}.k-big.kl,.kl{color:var(--kd)}.k-big.kl{text-shadow:0 0 18px #ff4d6a66}
-i.kw,i.kl{font-style:normal}
-.k-sub{color:#7fb8a6;font-size:14px;margin-top:4px}
-.k-tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:10px;margin-bottom:6px}
-.k-tile{background:#06130f;border:1px solid #0b5f48;border-radius:12px;padding:10px 12px}
-.k-tile span{display:block;font-size:11px;letter-spacing:.18em;color:#7fb8a6;font-weight:700}.k-tile b{font-size:22px;font-variant-numeric:tabular-nums;color:#e9fff7}.k-tile small{font-size:12px;color:#7fb8a6;font-weight:400}
-.k-h{font-size:14px;letter-spacing:.2em;text-transform:uppercase;color:var(--kg);margin:18px 0 8px}
-.k-tw{overflow-x:auto}.k-t{width:100%;border-collapse:separate;border-spacing:0 6px;min-width:0}
-.k-t th{color:#7fb8a6;font-size:11px;letter-spacing:.12em;text-transform:uppercase;border:0;padding:4px 8px;white-space:nowrap}
-.k-t td{background:#06130f;border:0;border-top:1px solid #0b5f48;border-bottom:1px solid #0b5f48;padding:9px 8px;font-variant-numeric:tabular-nums;vertical-align:middle}
-.k-t td:first-child{border-left:1px solid #0b5f48;border-radius:10px 0 0 10px}.k-t td:last-child{border-right:1px solid #0b5f48;border-radius:0 10px 10px 0}
-.k-mk small{display:block;color:#5f8f7e;font-size:11px;word-break:break-all}
-.rW td{background:#08301f!important;border-color:#0e7a5c}.rL td{background:#2a0e15!important;border-color:#5a1a28}
-.bd{display:inline-block;min-width:44px;text-align:center;font-weight:900;border-radius:8px;padding:3px 10px;letter-spacing:.06em}
-.bw{background:var(--kg);color:#00231a;box-shadow:0 0 14px #00d991cc;animation:kpulse 2.2s infinite}.bl{background:#4a1220;color:#ff8da1;border:1px solid var(--kd)}.bo{background:#0f2744;color:#6fb4ff;border:1px solid #1f5fa8;animation:kpulse 1.6s infinite}.be{background:#222;color:#aaa}
-.sd{font-weight:800;border-radius:6px;padding:1px 8px;font-size:12px}.sd.yes{background:#073a2b;color:var(--kg)}.sd.no{background:#3a1d05;color:#ffb347}
-.k-note{color:#5f8f7e;font-size:12px;margin:10px 0 0}
-.k-empty{text-align:center;padding:26px 10px;color:#9cc9ba}.k-empty .k-h{font-size:22px}
-.k-radar{position:relative;width:110px;height:110px;margin:0 auto 6px}.k-radar i{position:absolute;inset:0;border:2px solid var(--kg);border-radius:50%;opacity:0;animation:kping 2.4s infinite}.k-radar i:nth-child(2){animation-delay:.8s}.k-radar i:nth-child(3){animation-delay:1.6s}.k-radar b{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-size:40px}
-@keyframes kping{0%{transform:scale(.3);opacity:.9}100%{transform:scale(1.15);opacity:0}}@keyframes kpulse{50%{opacity:.65}}@keyframes kspin{to{transform:rotate(1turn)}}
-@media(max-width:700px){.k-t thead{display:none}.k-t,.k-t tbody,.k-t tr,.k-t td{display:block;width:100%}.k-t tr{margin:0 0 10px;border:1px solid #0b5f48;border-radius:12px;overflow:hidden;background:#06130f}
-.k-t td{border:0!important;border-radius:0!important;display:flex;justify-content:space-between;gap:12px;padding:6px 12px;background:transparent!important;text-align:right}.k-t td:before{content:attr(data-l);color:#7fb8a6;font-size:11px;letter-spacing:.1em;text-transform:uppercase;text-align:left;flex:none}
-.k-mk{display:block!important;text-align:left!important}.k-mk:before{display:block;margin-bottom:2px}.rW{box-shadow:0 0 14px #00d99133}.k-tile b{font-size:19px}}
-@media(prefers-reduced-motion:reduce){.k-wrap *,.k-wrap *:before{animation:none!important}}
-
 </style></head><body><div class="wrap">
 <h1>Strategy Lab</h1>
-<p class="sub">Robinhood, Coinbase and Kalshi, viewed separately · updated Tue Dec 22, 10:51 PM CT · refreshes every minute. Numbers older than they should be are marked <span class="stale">stale since …</span>.</p>
+<p class="sub">Robinhood, Coinbase and Kalshi, viewed separately · updated Tue Dec 22, 10:53 PM CT · refreshes every minute. Numbers older than they should be are marked <span class="stale">stale since …</span>.</p>
 <nav class="tabs" role="tablist" aria-label="Account">
   <a class="tab rh active" id="tab-rh" role="tab" data-tab="rh" href="#rh" aria-controls="pane-rh" aria-selected="true">Robinhood</a>
   <a class="tab cb" id="tab-cb" role="tab" data-tab="cb" href="#cb" aria-controls="pane-cb" aria-selected="false">Coinbase</a>
@@ -202,15 +165,15 @@ i.kw,i.kl{font-style:normal}
   <div class="bk"><span class="">+$0.00 since fresh start Dec 14</span></div></div>
     <div class="mstats">
   <div><b>0/0</b><span>wins</span></div><div><b class="">—</b><span> streak</span></div></div>
-  <div class="mlive idle"><div class="lv-top"><span class="pulse"></span>LIVE · HUNTING</div><div class="radar"></div><p>Flat · paused: HALT.</p><p class="small">Last scan 10:50:58 PM CT: 99 tokens checked, 0 with a momentum burst.</p></div>
+  <div class="mlive idle"><div class="lv-top"><span class="pulse"></span>LIVE · HUNTING</div><div class="radar"></div><p>Flat · paused: HALT.</p><p class="small">Last scan 10:52:49 PM CT: 98 tokens checked, 0 with a momentum burst.</p></div>
   <h3>Biggest wins</h3><div class="wins"><div class="win dim"><b>First big win</b><span>loading…</span><small>Biggest trades show here</small></div></div>
   <h3>Trade feed</h3><p class="flat">No trades yet.</p>
   <h3>Engine</h3>
   <p class="small"><b>Solana meme trader</b> · LIVE · HALT · P&amp;L +$0.00 on 0 trades.<br>
   Rules: all-in on the strongest 5-minute breakout with a volume surge and more buyers than sellers; liquidity $50K+, mint and freeze locked, RugCheck clean, sellable on Jupiter with &lt;3% impact. Price checked every second while holding. Bot stop −12%, sell half at +30% and more at +60%, trail 30% after +30%, last quarter can ride to +1000%, out by 75 min if it stalls, 4 h max.<br>
-  Watching now: no momentum bursts this minute (scan 10:50 PM CT). <br>Fresh start Dec 14; earlier results are archived.</p>
+  Watching now: no momentum bursts this minute (scan 10:52 PM CT). <br>Fresh start Dec 14; earlier results are archived.</p>
   <p class="small"><b>Coinbase day trader</b> · PAUSED: funds moved to Solana trader · 0 trades, +$0.00. <b>Coinbase top-3</b> · retired Nov 18 · 0 trades, +$0.00.</p>
-  <p class="small">Solana book as of Tue Dec 22, 10:50 PM CT.  Day trader is paused, so its clock is not expected to move.</p>
+  <p class="small">Solana book as of Tue Dec 22, 10:52 PM CT.  Day trader is paused, so its clock is not expected to move.</p>
 </section><section class="card">
   <h2>Paper / experiments</h2>
   <p class="say">Forward paper only — no live orders. Showing the current 3 best green (positive P&amp;L) sleeves on this venue that are not already on the live podium. Flat/negative paper bots keep testing in the background and stay off this list. All paper bankrolls use a $1,000 start for comparable sizing. Official paper P&amp;L still settles at the close; any open position on a card is also marked at the current public price so the equity is not stuck on yesterday's close.</p>
@@ -239,9 +202,9 @@ i.kw,i.kl{font-style:normal}
 </section>
 </div>
 <div class="pane" id="pane-kalshi" role="tabpanel" aria-labelledby="tab-kalshi" hidden>
-<section class="k-wrap" data-wins="0"><div class="k-top"><h2 class="k-title">KALSHI <em>BOT</em> </h2><span class="k-badge">Bot trades only · updated Tue Dec 22, 10:51 PM CT</span></div><div class="k-hero"><div class="k-lab">TOTAL P&amp;L</div><div class="k-big">$0.00</div><div class="k-sub">0W – 0L · no trades yet · $0.00 at risk</div></div><div class="k-tiles"><div class="k-tile"><span>RECORD</span><b class=""><i class="kw">0W</i> – <i class="kl">0L</i></b></div><div class="k-tile"><span>WIN RATE</span><b class="" data-count="0" data-fmt="pct">0%</b></div><div class="k-tile"><span>TOTAL WAGERED</span><b class="" data-count="0.00" data-fmt="money0">$0.00</b></div><div class="k-tile"><span>TOTAL PAYOUT</span><b class="" data-count="0.00" data-fmt="money0">$0.00</b></div><div class="k-tile"><span>ROI</span><b class="" data-count="0.0" data-fmt="roi">+0.0%</b></div><div class="k-tile"><span>OPEN EXPOSURE</span><b class="" data-count="0.00" data-fmt="money0">$0.00</b></div></div><h3 class="k-h">Every trade</h3><div class="k-empty"><div class="k-radar"><i></i><i></i><i></i><b>🎯</b></div><h3 class="k-h">Awaiting first trade</h3><p>The Kalshi bot is scanning markets. Every bet it places will show up here with the amount wagered, the payout and a big <b class="kw">W</b> or <b class="kl">L</b>.</p></div><p class="k-note">Amount bet = contracts × price + fees. Payout = what Kalshi paid back ($1 per winning contract, or sale proceeds). P&amp;L is realized only; open trades count as exposure, not profit. Mike's own Kalshi positions are never included.</p></section><section class="k-wrap" style="margin-top:18px"><div class="k-top"><h2 class="k-title">KALSHI <em>PAPER</em> TRACKERS</h2><span class="k-badge">Forward paper only · no orders · started Dec 17, 2026</span></div><h3 class="k-h">PAPER: Kalshi BTC noon - MAKER version (resting limit 1c inside the touch)</h3><p class="k-note">Same signal as the live BTC noon rule, but a resting limit 1c better than the touch; counted filled only if the 12:00-13:00 ET hour trades through it. Maker fee assumed.</p><div class="k-tiles"><div class="k-tile"><span>ATTEMPTS</span><b>2</b></div><div class="k-tile"><span>SETTLED TRADES</span><b>2</b></div><div class="k-tile"><span>RECORD</span><b><i class="kw">2W</i> – <i class="kl">0L</i></b></div><div class="k-tile"><span>PAPER P&amp;L</span><b class="kw">+$4.24</b></div><div class="k-tile"><span>RETURN PER $</span><b>21.5%</b></div><div class="k-tile"><span>PROMOTION</span><b>2/30 attempts</b></div></div><div class="k-tw"><table class="k-t"><thead><tr><th>Date</th><th>Market</th><th>Side</th><th>Limit / price</th><th>Traded through</th><th>Contracts</th><th>Live-rule pick</th><th>P&amp;L</th><th>Result</th></tr></thead><tbody><tr><td data-l="Date">2026-12-20</td><td data-l="Market" class="k-mk">$47,250 or above<small>KXBTCD-26DEC2017-T47249.99</small></td><td data-l="Side">NO</td><td data-l="Limit / price">82¢</td><td data-l="Traded through">yes</td><td data-l="Contracts">12</td><td data-l="Live-rule pick">NO @ 82¢</td><td data-l="P&amp;L">+$2.12</td><td data-l="Result"><span class="bd bw">W</span></td></tr><tr><td data-l="Date">2026-12-17</td><td data-l="Market" class="k-mk">$46,250 or above<small>KXBTCD-26DEC1717-T46249.99</small></td><td data-l="Side">NO</td><td data-l="Limit / price">82¢</td><td data-l="Traded through">yes</td><td data-l="Contracts">12</td><td data-l="Live-rule pick">YES @ 77¢</td><td data-l="P&amp;L">+$2.12</td><td data-l="Result"><span class="bd bw">W</span></td></tr></tbody></table></div><p class="k-note">Promotion rule: after ~30 attempts, if the return per dollar is at least as good as the live taker rule, flag for promotion via a wake.</p><h3 class="k-h">PAPER: Kalshi ETH noon copy of the BTC rule (0.5 x ETH DVOL, taker)</h3><p class="k-note">Exact copy of the live BTC noon rule on Kalshi&#x27;s daily ETH above/below markets, using ETH DVOL. 10% of budget stake, paper $200.</p><div class="k-tiles"><div class="k-tile"><span>ATTEMPTS</span><b>4</b></div><div class="k-tile"><span>SETTLED TRADES</span><b>4</b></div><div class="k-tile"><span>RECORD</span><b><i class="kw">4W</i> – <i class="kl">0L</i></b></div><div class="k-tile"><span>PAPER P&amp;L</span><b class="kw">+$6.78</b></div><div class="k-tile"><span>RETURN PER $</span><b>17.3%</b></div><div class="k-tile"><span>PROMOTION</span><b>4/30 attempts</b></div></div><div class="k-tw"><table class="k-t"><thead><tr><th>Date</th><th>Market</th><th>Side</th><th>Limit / price</th><th>Traded through</th><th>Contracts</th><th>Live-rule pick</th><th>P&amp;L</th><th>Result</th></tr></thead><tbody><tr><td data-l="Date">2026-12-22</td><td data-l="Market" class="k-mk">$1,450 or above<small>KXETHD-26DEC2217-T1449.99</small></td><td data-l="Side">YES</td><td data-l="Limit / price">82¢</td><td data-l="Traded through">yes</td><td data-l="Contracts">12</td><td data-l="Live-rule pick">YES @ 82¢</td><td data-l="P&amp;L">+$2.03</td><td data-l="Result"><span class="bd bw">W</span></td></tr><tr><td data-l="Date">2026-12-21</td><td data-l="Market" class="k-mk">$1,500 or above<small>KXETHD-26DEC2117-T1499.99</small></td><td data-l="Side">NO</td><td data-l="Limit / price">78¢</td><td data-l="Traded through">yes</td><td data-l="Contracts">12</td><td data-l="Live-rule pick">NO @ 78¢</td><td data-l="P&amp;L">+$2.49</td><td data-l="Result"><span class="bd bw">W</span></td></tr><tr><td data-l="Date">2026-12-18</td><td data-l="Market" class="k-mk">$1,530 or above<small>KXETHD-26DEC1817-T1529.99</small></td><td data-l="Side">NO</td><td data-l="Limit / price">88¢</td><td data-l="Traded through">yes</td><td data-l="Contracts">11</td><td data-l="Live-rule pick">NO @ 88¢</td><td data-l="P&amp;L">+$1.23</td><td data-l="Result"><span class="bd bw">W</span></td></tr><tr><td data-l="Date">2026-12-17</td><td data-l="Market" class="k-mk">$1,510 or above<small>KXETHD-26DEC1717-T1509.99</small></td><td data-l="Side">NO</td><td data-l="Limit / price">90¢</td><td data-l="Traded through">yes</td><td data-l="Contracts">11</td><td data-l="Live-rule pick">NO @ 90¢</td><td data-l="P&amp;L">+$1.03</td><td data-l="Result"><span class="bd bw">W</span></td></tr></tbody></table></div><p class="k-note">Promotion rule: after ~30 attempts, if the return per dollar is at least 5%, flag for promotion via a wake.</p></section>
+<section class="card"><div class="card-head"><div><p class="eyebrow">KALSHI LIVE</p><h2>BTC Daily Bot</h2></div><span class="badge badge-muted">Bot trades only</span></div><div class="kpi-grid kpi-4"><div class="kpi"><p class="kpi-val ">$0.00</p><p class="kpi-lab">Realized P&amp;L</p></div><div class="kpi"><p class="kpi-val">0W – 0L</p><p class="kpi-lab">Record (0% win)</p></div><div class="kpi"><p class="kpi-val">$0.00</p><p class="kpi-lab">Open exposure (0)</p></div><div class="kpi"><p class="kpi-val">+0.0%</p><p class="kpi-lab">ROI on $0.00</p></div></div><p class="muted-note">No bot fills yet. Personal Kalshi positions are excluded.</p></section><section class="card"><div class="card-head"><div><p class="eyebrow">FORWARD PAPER</p><h2>Kalshi Paper Trackers</h2></div><span class="badge badge-muted">Individual · 30-attempt gate</span></div><div class="table-scroll"><table class="desk-table"><thead><tr><th>Strategy</th><th class="num">Record</th><th class="num">Paper P&amp;L</th><th class="num">ROI</th><th>Gate</th></tr></thead><tbody><tr><td><strong>BTC Noon · Maker</strong></td><td class="num">2W–0L</td><td class="num up"><strong>+$4.24</strong></td><td class="num">+21.5%</td><td><span class="badge badge-brass">2/30</span></td></tr><tr><td><strong>ETH Noon · Taker</strong></td><td class="num">4W–0L</td><td class="num up"><strong>+$6.78</strong></td><td class="num">+17.3%</td><td><span class="badge badge-brass">4/30</span></td></tr><tr><td><strong>ETH Noon · Maker</strong></td><td class="num">0W–0L</td><td class="num "><strong>$0.00</strong></td><td class="num">—</td><td><span class="badge badge-brass">0/30</span></td></tr></tbody></table></div></section>
 </div>
-<div class="card"><h4>Desk team</h4><p class="small">Last update is read from each agent own file stamp, not the file time on disk. Alpha Scout is on standby, so Late is expected for it.</p><div class="tw"><table><tr><th>Agent</th><th>Last update</th><th>Status</th><th>Next</th></tr><tr><td>Grok Bot</td><td>10:50 PM today <span class=small>(just now)</span></td><td>On schedule</td><td>next 5-min cycle ~10:55 PM, or sooner on any market event</td></tr><tr><td>Risk Gate</td><td>10:31 PM today <span class=small>(19m ago)</span></td><td>On schedule</td><td>~11:01 PM today</td></tr><tr><td>Alpha Scout</td><td>Thu Oct 29 8:47 PM <span class=small>(54d ago)</span></td><td><span class="stale">Late</span> &middot; <span class="small">no output for 54d (runs every 120 min)</span></td><td>overdue</td></tr><tr><td>Equity Scout</td><td>11:37 AM today <span class=small>(11h ago)</span></td><td>On schedule</td><td>7:40 AM tomorrow</td></tr><tr><td>Trading Ops</td><td>9:36 PM today <span class=small>(75m ago)</span></td><td>On schedule</td><td>3:15 PM tomorrow</td></tr></table></div><p class="small">More: <a href="lab-heatmap.html">Strategy heat map</a> &middot; <a href="lab-board.html">Lab competition board</a></p></div>
+<div class="card"><h4>Desk team</h4><p class="small">Last update is read from each agent own file stamp, not the file time on disk. Alpha Scout is on standby, so Late is expected for it.</p><div class="tw"><table><tr><th>Agent</th><th>Last update</th><th>Status</th><th>Next</th></tr><tr><td>Grok Bot</td><td>10:50 PM today <span class=small>(3m ago)</span></td><td>On schedule</td><td>next 5-min cycle ~10:55 PM, or sooner on any market event</td></tr><tr><td>Risk Gate</td><td>10:31 PM today <span class=small>(21m ago)</span></td><td>On schedule</td><td>~11:01 PM today</td></tr><tr><td>Alpha Scout</td><td>Thu Oct 29 8:47 PM <span class=small>(54d ago)</span></td><td><span class="stale">Late</span> &middot; <span class="small">no output for 54d (runs every 120 min)</span></td><td>overdue</td></tr><tr><td>Equity Scout</td><td>11:37 AM today <span class=small>(11h ago)</span></td><td>On schedule</td><td>7:40 AM tomorrow</td></tr><tr><td>Trading Ops</td><td>9:36 PM today <span class=small>(77m ago)</span></td><td>On schedule</td><td>3:15 PM tomorrow</td></tr></table></div><p class="small">More: <a href="lab-heatmap.html">Strategy heat map</a> &middot; <a href="lab-board.html">Lab competition board</a></p></div>
 </div>
 <script>
 (function(){
@@ -288,35 +251,5 @@ i.kw,i.kl{font-style:normal}
     requestAnimationFrame(step);});
 })();
 </script>
-<script>
-(function(){
-  var F={money:function(v){return (v<0?"-":"+")+"$"+Math.abs(v).toFixed(2).replace(/\B(?=(\d{3})+(?!\d))/g,",")},
-    money0:function(v){return "$"+Math.abs(v).toFixed(2).replace(/\B(?=(\d{3})+(?!\d))/g,",")},
-    pct:function(v){return Math.round(v)+"%"},roi:function(v){return (v>=0?"+":"")+v.toFixed(1)+"%"}};
-  function run(){
-    var reduce=window.matchMedia&&matchMedia("(prefers-reduced-motion: reduce)").matches;
-    document.querySelectorAll("#pane-kalshi [data-count]").forEach(function(el){
-      var to=parseFloat(el.getAttribute("data-count")),f=F[el.getAttribute("data-fmt")]||F.money0;
-      var key="kc:"+el.getAttribute("data-fmt")+":"+(el.previousElementSibling?el.previousElementSibling.textContent:"hero");
-      var from=parseFloat(sessionStorage.getItem(key));if(isNaN(from))from=0;
-      sessionStorage.setItem(key,to);
-      if(reduce||from===to){el.textContent=f(to);return;}
-      var t0=null;function step(t){if(t0===null)t0=t;var p=Math.min(1,(t-t0)/1100),e=1-Math.pow(1-p,3);el.textContent=f(from+(to-from)*e);if(p<1)requestAnimationFrame(step);}
-      requestAnimationFrame(step);
-    });
-    var w=document.querySelector(".k-wrap"),n=w?parseInt(w.getAttribute("data-wins")||"0",10):0;
-    if(n>0&&!reduce){var prev=parseInt(sessionStorage.getItem("kwins")||"0",10);sessionStorage.setItem("kwins",n);if(n>prev&&document.documentElement.classList.contains("tab-kalshi"))confetti();}
-  }
-  function confetti(){
-    var c=document.createElement("canvas");c.style.cssText="position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:9999";
-    c.width=innerWidth;c.height=innerHeight;document.body.appendChild(c);var x=c.getContext("2d"),cols=["#00d991","#7affd4","#fff","#ffd34d","#ff6fa3"],P=[];
-    for(var i=0;i<140;i++)P.push({x:c.width/2,y:c.height*0.3,vx:(Math.random()-.5)*14,vy:-Math.random()*12-3,s:4+Math.random()*6,c:cols[i%5],r:Math.random()*6});
-    var t=0;(function f(){x.clearRect(0,0,c.width,c.height);P.forEach(function(p){p.vy+=.35;p.x+=p.vx;p.y+=p.vy;p.r+=.2;x.fillStyle=p.c;x.save();x.translate(p.x,p.y);x.rotate(p.r);x.fillRect(-p.s/2,-p.s/2,p.s,p.s*.6);x.restore();});
-      if(++t<110)requestAnimationFrame(f);else c.remove();})();
-  }
-  window.kalshiPlay=run;
-  if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",run);else run();
-  window.addEventListener("hashchange",function(){if((location.hash||"").toLowerCase()==="#kalshi")setTimeout(run,50);});
-})();
-<\/script>
+
 </body></html>
